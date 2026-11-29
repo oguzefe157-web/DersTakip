@@ -1,0 +1,21 @@
+DersTakip PWA + hesap/bulut kurulumu (ücretsiz başlangıç)
+
+1) Firebase Console: https://console.firebase.google.com/ > yeni proje oluştur.
+2) Project settings > Your apps > Web app (</>) ekle. Config değerlerini firebase-config.js içine yaz.
+3) Authentication > Sign-in method > Email/Password etkinleştir.
+4) Firestore Database oluştur (test mode değil, production mode seç).
+5) Firestore Rules bölümüne şu kuralları ekle ve Publish et:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/private/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+
+6) Bu klasörü HTTPS destekli bir host'a yayınla (Firebase Hosting / GitHub Pages gibi). Yerel file:// açılışında modül ve hesap sistemi çalışmayabilir.
+7) Siteyi telefonda Chrome ile aç > ⋮ > Ana ekrana ekle / Uygulamayı yükle.
+
+NOT: Gerçek e-posta hesapları ve bulut kaydı, Firebase projesi + doğru config + hosting tamamlanınca çalışır. Şifreler uygulama tarafından saklanmaz; Firebase Authentication yönetir. Her kullanıcının kayıtları kendi UID alanında tutulur.

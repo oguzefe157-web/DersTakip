@@ -1,0 +1,15 @@
+DersTakip APK build paketi
+
+Bu klasör Android WebView uygulama projesidir; HTML dosyasını telefon uygulaması içinde açar, özel DersTakip ikonunu kullanır.
+
+APK oluşturmak için:
+1) ZIP'i çıkar.
+2) GitHub'da yeni bir repository oluştur ve içindeki dosyaları yükle (repository public/private seçimini kendin yap).
+3) Repository > Actions sekmesine gir. "Build DersTakip APK" workflow'u çalışır. İlk kez GitHub Actions'ı etkinleştirmen gerekebilir.
+4) Yeşil tamamlandıktan sonra workflow run içindeki Artifacts bölümünden "DersTakip-debug-apk" dosyasını indir.
+5) ZIP'i aç, app-debug.apk dosyasına Android telefonda dokun. İstenirse Ayarlar'da bu dosya kaynağına uygulama yükleme izni ver.
+
+ÖNEMLİ:
+- Bu dosya kaynak projedir, APK'nın kendisi değildir. APK derlemesi GitHub Actions'ta yapılır.
+- Bulut hesap sistemi için app/src/main/assets/firebase-config.js içine Firebase Web App config ekle; Firebase Authentication Email/Password ve Firestore'u etkinleştir. Setup guide: FIREBASE_KURULUM.txt
+- Google Play'e yayımlama için ayrıca release imzası gerekir. Bu workflow debug APK üretir; kişisel kurulum/test içindir.
